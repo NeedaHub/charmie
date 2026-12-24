@@ -5,6 +5,7 @@ import sys
 
 APP_NAME = "Charmie"
 APP_SETTINGS_NAME = "Charmie"
+RELEASES_URL = "https://github.com/NeedaHub/charmie/releases"
 ASSET_ROOT = os.path.join("assets", "Charmie_Assets")
 APP_ICON_PATH = os.path.join(ASSET_ROOT, "app_icon", "charmie_app_icon.ico")
 APP_ICON_PNG_PATH = os.path.join(ASSET_ROOT, "app_icon", "png", "desktop", "charmie_app_icon_64.png")

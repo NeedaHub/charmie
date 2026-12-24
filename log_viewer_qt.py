@@ -34,6 +34,7 @@ from PySide6.QtWidgets import (
     QStyle, QTimeEdit,
 )
 
+from charmie import __version__
 from charmie.engine.adb import find_adb
 from charmie.engine.barcodes import LINE_BLANKS, visible_controls
 from charmie.engine.profile import (
@@ -58,7 +59,7 @@ from charmie.platform import (
 from charmie.resources import (
     APP_ICON_PATH, APP_ICON_PNG_PATH, APP_MASCOT_PATH, APP_NAME, APP_SETTINGS_NAME, CREATE_NO_WINDOW,
     DEVICE_SPEC_ICON_DIR, FUNCTION_ICON_PNG_DIR, FUNCTION_ICON_SVG_DIR,
-    hidden_subprocess_kwargs, resource_path,
+    RELEASES_URL, hidden_subprocess_kwargs, resource_path,
 )
 from charmie.themes import DEFAULT_THEME_KEY, apply_theme as apply_app_theme, available_themes, get_theme
 from charmie.ui.api_dialog import ApiDialog
@@ -2365,6 +2366,7 @@ class MainWindow(QMainWindow):
         help_menu = menu.addMenu("Ayuda")
         help_action = help_menu.addAction("Procesos automáticos", self.show_help)
         help_action.setShortcut(QKeySequence.HelpContents)
+        help_menu.addAction("Acerca de Charmie", self.show_about)
         self._apply_runtime_theme_styles()
 
     # ── Perfil de app ─────────────────────────────────────────────────────────
@@ -2787,6 +2789,18 @@ class MainWindow(QMainWindow):
     def show_help(self):
         dlg = HelpDialog(self)
         dlg.exec()
+
+    def show_about(self):
+        box = QMessageBox(self)
+        box.setWindowTitle("Acerca de Charmie")
+        box.setIconPixmap(mascot_pixmap(72))
+        box.setText(f"{APP_NAME} {__version__}")
+        box.setInformativeText("Visor de logs y diagnóstico para apps Android.")
+        releases = box.addButton("Ver versiones", QMessageBox.ActionRole)
+        box.setDefaultButton(box.addButton(QMessageBox.Close))
+        box.exec()
+        if box.clickedButton() is releases:
+            QDesktopServices.openUrl(QUrl(RELEASES_URL))
 
     def _start_link_button(self, text, callback):
         btn = QPushButton(text)
@@ -6555,7 +6569,8 @@ class MainWindow(QMainWindow):
         model = self.api_model
         calls = [model.calls[i] for i in model.indices]
         path = log_tools.export_calls_to_file(
-            self, calls, fmt, parse_date=self.facade.engine._parse_log_datetime
+            self, calls, fmt, parse_date=self.facade.engine._parse_log_datetime,
+            creator_version=__version__,
         )
         if path:
             self.footer_label.setText(f"Exportadas {len(calls)} llamadas: {path}")
@@ -6789,7 +6804,7 @@ def _install_crash_log():
         _crash_log = open(os.path.join(folder, "charmie.log"), "a", encoding="utf-8", buffering=1)
     except OSError:
         return
-    _crash_log.write(f"\n=== {datetime.datetime.now():%Y-%m-%d %H:%M:%S} arranque ===\n")
+    _crash_log.write(f"\n=== {datetime.datetime.now():%Y-%m-%d %H:%M:%S} arranque de la {__version__} ===\n")
     faulthandler.enable(_crash_log)
 
     def on_exception(exc_type, exc, tb):

@@ -28,6 +28,8 @@ jobs:
           pip install -r requirements.txt
 
       - name: Ejecutar tests
+        # bash para en el primer fallo; con PowerShell solo contaría el último comando.
+        shell: bash
         env:
           QT_QPA_PLATFORM: offscreen
         run: |
@@ -43,5 +45,7 @@ jobs:
           python tests/test_recording.py
           python tests/test_presentable_profile.py
           python tests/test_barcode_reads.py
+          python tests/test_version.py
+          python tests/test_docs_profile.py
           python tests/check_encoding.py
           python tests/smoke_app.py

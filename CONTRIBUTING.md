@@ -35,11 +35,5 @@ python tests/smoke_app.py
 
 ## Publicar versiones
 
-Solo los mantenedores publican releases, creando una etiqueta `vX.Y.Z`:
-
-```bash
-git tag v1.2.0
-git push origin v1.2.0
-```
-
-El workflow `release.yml` se encarga de compilar y publicar el portable.
+Los pasos están en el [README](README.md#publicar-una-versión). En cada PR, apunta el cambio en
+`CHANGELOG.md`, bajo «Sin publicar».

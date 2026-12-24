@@ -4,7 +4,7 @@ import os
 import shlex
 import subprocess
 
-from charmie.resources import hidden_subprocess_kwargs
+from charmie.resources import hidden_subprocess_kwargs, resource_path
 
 POLL_INTERVAL_S = 1.5
 
@@ -25,6 +25,8 @@ def find_adb():
         os.path.join(os.environ.get("LOCALAPPDATA",""), "Android","Sdk","platform-tools","adb.exe"),
         r"C:\Program Files\Android\platform-tools\adb.exe",
         r"C:\Android\platform-tools\adb.exe",
+        # El que viene con scrcpy en el instalador y el portable.
+        resource_path("tools", "scrcpy", "adb.exe"),
     ]:
         if os.path.isfile(p):
             return p

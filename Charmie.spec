@@ -1,4 +1,29 @@
 # -*- mode: python ; coding: utf-8 -*-
+import sys
+
+from PyInstaller.utils.win32.versioninfo import (
+    FixedFileInfo, StringFileInfo, StringStruct, StringTable, VarFileInfo, VarStruct, VSVersionInfo,
+)
+
+sys.path.insert(0, SPECPATH)
+from charmie import __version__
+
+# Versión que enseña Windows en las propiedades de Charmie.exe.
+numbers = tuple(int(part) for part in __version__.split('.')) + (0,)
+version_info = VSVersionInfo(
+    ffi=FixedFileInfo(filevers=numbers, prodvers=numbers),
+    kids=[
+        StringFileInfo([StringTable('0C0A04B0', [
+            StringStruct('CompanyName', 'NeedaHub'),
+            StringStruct('FileDescription', 'Charmie'),
+            StringStruct('FileVersion', __version__),
+            StringStruct('ProductName', 'Charmie'),
+            StringStruct('ProductVersion', __version__),
+            StringStruct('OriginalFilename', 'Charmie.exe'),
+        ])]),
+        VarFileInfo([VarStruct('Translation', [0x0C0A, 1200])]),
+    ],
+)
 
 
 a = Analysis(
@@ -33,6 +58,7 @@ exe = EXE(
     codesign_identity=None,
     entitlements_file=None,
     icon=['assets\\Charmie_Assets\\app_icon\\charmie_app_icon.ico'],
+    version=version_info,
 )
 coll = COLLECT(
     exe,

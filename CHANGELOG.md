@@ -7,11 +7,15 @@ y el proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
 ## [Sin publicar]
 
+## [1.0.0] - 2026-12-24
+
 ### Añadido
 - Configuración del repositorio: README, guía de contribución, plantillas de issues/PR.
 - Integración continua (CI) que ejecuta los tests en Windows.
-- Workflow de release que compila el portable con PyInstaller, incluye scrcpy y publica
-  una GitHub Release al etiquetar `vX.Y.Z`.
+- Instalador para Windows (`Charmie_Setup_X.Y.Z.exe`), sin permisos de administrador, además del portable.
+- Versionado: el número sale de `charmie/__init__.py` y se ve en **Ayuda → Acerca de Charmie** y en `Charmie.exe`.
+- Workflow de release que compila, prueba el instalador y publica al etiquetar `vX.Y.Z`.
+- Guía del `profile.json` con un ejemplo completo, y capturas en el README.
 - Perfiles de app: el formato de log, las reglas de sesión y el glosario funcional de cada
   app se cargan desde una carpeta de `profiles/` en lugar de estar en el código.
 
@@ -31,11 +35,9 @@ y el proyecto usa [versionado semántico](https://semver.org/lang/es/).
 - El motor de logs pasa a `charmie/engine/` y deja de depender de una app concreta.
 - `trace_docs.json` se mueve a `profiles/core/traces.json`.
 
+### Corregido
+- Charmie usa el adb que viene con scrcpy cuando el equipo no tiene otro.
+- La CI ya no sale en verde si falla un test.
+
 ### Eliminado
 - `log_viewer.py`, la interfaz Tk antigua. Su lógica de parseo vive ahora en el motor.
-
-<!--
-## [1.0.0] - AAAA-MM-DD
-### Añadido
-- Primera versión pública.
--->

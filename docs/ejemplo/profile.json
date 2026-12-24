@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "id": "mi-tienda",
+  "name": "Mi Tienda",
+  "package": "com.ejemplo.mitienda",
+  "description": "App inventada para enseñar cómo se escribe un perfil.",
+  "log_source": {
+    "remote_dir": "/sdcard/Android/data/com.ejemplo.mitienda/files/logs",
+    "file_glob": "*.log",
+    "today_file": "tienda-%Y-%m-%d.log"
+  },
+  "line_format": {
+    "regex": "^(?P<fecha>\\d{2}/\\d{2} \\d{2}:\\d{2}:\\d{2}\\.\\d{3}) \\| (?P<nivel>[DIWE]) \\| (?P<usuario>\\S+) \\| (?P<version>\\S+) \\| (?P<event_message>.*)$",
+    "fields": ["fecha", "nivel", "usuario", "version"],
+    "meta_marker_field": "fecha"
+  },
+  "timestamp": {
+    "field": "fecha",
+    "formats": ["%d/%m %H:%M:%S.%f"],
+    "length": 18
+  },
+  "level": {
+    "field": "nivel",
+    "map": {"D": "DEBUG", "I": "INFO", "W": "WARN", "E": "ERROR"}
+  },
+  "header_fields": [
+    {"key": "usuario", "label": "Usuario"},
+    {"key": "version", "label": "Versión"}
+  ],
+  "http": {"event": "RED"},
+  "json_errors": {
+    "code_keys": ["codigoError"],
+    "message_keys": ["mensajeError"]
+  },
+  "session": {
+    "user_field": "usuario",
+    "user_placeholders": ["-"],
+    "login": {
+      "endpoint_contains": "auth.login",
+      "request_user_key": "usuario",
+      "error_code_key": "codigoError",
+      "failure_detail_keys": ["mensajeError"]
+    },
+    "logout_signals": {
+      "events": [{"event": "PANTALLA", "messages": ["Login"]}]
+    }
+  },
+  "explanations": {
+    "page_event": "PANTALLA",
+    "specific_rules": [
+      {
+        "match": {"event_in": ["SINCRONIZACION"]},
+        "summary": "La app envía los pedidos que quedaron pendientes sin conexión.",
+        "details": ["Se lanza al recuperar la red y cada 15 minutos."]
+      }
+    ]
+  },
+  "event_colors": [
+    {"contains_any": ["RED"], "color": "#B9A2E8"},
+    {"contains_any": ["PANTALLA"], "color": "#54DDC1"},
+    {"contains_any": ["SINCRONIZACION"], "color": "#E3C08A"}
+  ]
+}

@@ -1,0 +1,35 @@
+24/12 09:00:01.120 | I | - | 1.4.0 | APP - Arranque de la aplicación
+24/12 09:00:01.480 | D | - | 1.4.0 | BASE_DATOS - Abierta tienda.db (esquema 12)
+24/12 09:00:02.010 | I | - | 1.4.0 | PANTALLA - Login
+24/12 09:00:14.300 | I | - | 1.4.0 | RED - --> POST https://api.ejemplo.test/auth/login
+24/12 09:00:14.301 | I | - | 1.4.0 | RED - {"usuario": "ana", "dispositivo": "demo-01"}
+24/12 09:00:14.302 | I | - | 1.4.0 | RED - --> END POST
+24/12 09:00:14.655 | I | - | 1.4.0 | RED - <-- 200 OK https://api.ejemplo.test/auth/login (353ms)
+24/12 09:00:14.656 | I | - | 1.4.0 | RED - {"codigoError": 0, "nombre": "Ana"}
+24/12 09:00:14.657 | I | - | 1.4.0 | RED - <-- END HTTP
+24/12 09:00:15.020 | I | ana | 1.4.0 | PANTALLA - Catálogo
+24/12 09:00:15.110 | I | ana | 1.4.0 | RED - --> GET https://api.ejemplo.test/productos?pagina=1
+24/12 09:00:15.111 | I | ana | 1.4.0 | RED - --> END GET
+24/12 09:00:15.402 | I | ana | 1.4.0 | RED - <-- 200 OK https://api.ejemplo.test/productos?pagina=1 (291ms)
+24/12 09:00:15.403 | I | ana | 1.4.0 | RED - {"codigoError": 0, "productos": [{"id": 101, "nombre": "Taza", "precio": 8.5}, {"id": 102, "nombre": "Libreta", "precio": 4.2}]}
+24/12 09:00:15.404 | I | ana | 1.4.0 | RED - <-- END HTTP
+24/12 09:01:32.700 | I | ana | 1.4.0 | CARRITO - Añadido el producto 101 (2 unidades)
+24/12 09:01:40.050 | I | ana | 1.4.0 | PANTALLA - Pago
+24/12 09:01:52.210 | W | ana | 1.4.0 | CONEXION - Wi-Fi perdida, se continúa con datos móviles
+24/12 09:01:58.900 | I | ana | 1.4.0 | RED - --> POST https://api.ejemplo.test/pedidos
+24/12 09:01:58.901 | I | ana | 1.4.0 | RED - {"productos": [{"id": 101, "unidades": 2}], "total": 17.0}
+24/12 09:01:58.902 | I | ana | 1.4.0 | RED - --> END POST
+24/12 09:02:01.340 | I | ana | 1.4.0 | RED - <-- 200 OK https://api.ejemplo.test/pedidos (2438ms)
+24/12 09:02:01.341 | I | ana | 1.4.0 | RED - {"codigoError": 27, "mensajeError": "Sin existencias del producto 101"}
+24/12 09:02:01.342 | I | ana | 1.4.0 | RED - <-- END HTTP
+24/12 09:02:01.360 | E | ana | 1.4.0 | PEDIDO - No se pudo crear el pedido: sin existencias
+24/12 09:02:20.000 | I | ana | 1.4.0 | SINCRONIZACION - 1 pedido pendiente de enviar
+24/12 09:02:21.480 | I | ana | 1.4.0 | CARRITO - Cambiadas las unidades del producto 101 a 1
+24/12 09:02:30.115 | I | ana | 1.4.0 | RED - --> POST https://api.ejemplo.test/pedidos
+24/12 09:02:30.116 | I | ana | 1.4.0 | RED - {"productos": [{"id": 101, "unidades": 1}], "total": 8.5}
+24/12 09:02:30.117 | I | ana | 1.4.0 | RED - --> END POST
+24/12 09:02:30.540 | I | ana | 1.4.0 | RED - <-- 201 Created https://api.ejemplo.test/pedidos (423ms)
+24/12 09:02:30.541 | I | ana | 1.4.0 | RED - {"codigoError": 0, "pedido": 5501}
+24/12 09:02:30.542 | I | ana | 1.4.0 | RED - <-- END HTTP
+24/12 09:02:31.000 | I | ana | 1.4.0 | PEDIDO - Creado el pedido 5501
+24/12 09:05:10.000 | I | - | 1.4.0 | PANTALLA - Login

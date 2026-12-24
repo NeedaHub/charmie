@@ -1,17 +1,15 @@
 name: Release
 
+# Al subir una etiqueta vX.Y.Z compila y publica la release.
+# Lanzado a mano (Run workflow) solo compila: deja los ficheros como artefacto y no publica nada.
 on:
   push:
     tags:
       - "v*"
   workflow_dispatch:
-    inputs:
-      tag:
-        description: "Etiqueta de la versión (p.ej. v1.0.0)"
-        required: true
 
 permissions:
-  contents: write
+  contents: read
 
 env:
   # Versión de scrcpy que se empaqueta junto a la app.
@@ -19,22 +17,14 @@ env:
 
 jobs:
   build:
-    name: Compilar portable y publicar release
+    name: Compilar instalador y portable
     runs-on: windows-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
 
     steps:
       - name: Checkout
         uses: actions/checkout@v5
-
-      - name: Determinar versión
-        id: version
-        shell: bash
-        run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            echo "tag=${{ github.event.inputs.tag }}" >> "$GITHUB_OUTPUT"
-          else
-            echo "tag=${GITHUB_REF_NAME}" >> "$GITHUB_OUTPUT"
-          fi
 
       - name: Configurar Python
         uses: actions/setup-python@v6
@@ -42,61 +32,136 @@ jobs:
           python-version: "3.12"
           cache: pip
 
+      - name: Comprobar versión y sacar las notas
+        id: version
+        shell: bash
+        run: |
+          mkdir salida
+          version="$(python tools/version.py | tr -d '\r')"
+          if [ "$GITHUB_REF_TYPE" = "tag" ]; then
+            python tools/version.py comprobar "$GITHUB_REF_NAME"
+            python tools/version.py notas "$version" > salida/NOTAS.md
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
       - name: Instalar dependencias
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements.txt
-          pip install pyinstaller
+          pip install -r requirements.txt pyinstaller
 
       - name: Tests rápidos
+        shell: bash
         env:
           QT_QPA_PLATFORM: offscreen
         run: |
+          python tests/test_version.py
           python tests/test_session_logic.py
           python tests/smoke_app.py
 
       - name: Compilar con PyInstaller
         run: pyinstaller --noconfirm Charmie.spec
 
-      - name: Descargar scrcpy
+      - name: Añadir scrcpy
         shell: pwsh
         run: |
-          $ver = "${{ env.SCRCPY_VERSION }}"
-          $name = "scrcpy-win64-v$ver"
-          $url = "https://github.com/Genymobile/scrcpy/releases/download/v$ver/$name.zip"
-          Write-Host "Descargando $url"
+          $name = "scrcpy-win64-v$env:SCRCPY_VERSION"
+          $url = "https://github.com/Genymobile/scrcpy/releases/download/v$env:SCRCPY_VERSION/$name.zip"
           Invoke-WebRequest -Uri $url -OutFile scrcpy.zip
           Expand-Archive -Path scrcpy.zip -DestinationPath scrcpy_extracted -Force
-
-      - name: Empaquetar scrcpy dentro del portable
-        shell: pwsh
-        run: |
           $src = Get-ChildItem -Path scrcpy_extracted -Directory | Select-Object -First 1
-          if (-not $src) { $src = Get-Item scrcpy_extracted }
           # scrcpy en la raíz del portable y dentro de _internal (donde lo busca la app empaquetada)
-          $targets = @("dist/Charmie/tools/scrcpy", "dist/Charmie/_internal/tools/scrcpy")
-          foreach ($t in $targets) {
+          foreach ($t in "dist/Charmie/tools/scrcpy", "dist/Charmie/_internal/tools/scrcpy") {
             New-Item -ItemType Directory -Force -Path $t | Out-Null
             Copy-Item -Path (Join-Path $src.FullName '*') -Destination $t -Recurse -Force
           }
-          # Script auxiliar por si alguien quiere reinstalar scrcpy con winget
-          if (Test-Path "Instalar_scrcpy.bat") {
-            Copy-Item "Instalar_scrcpy.bat" "dist/Charmie/Instalar_scrcpy.bat" -Force
-          }
+          Copy-Item "Instalar_scrcpy.bat" "dist/Charmie/Instalar_scrcpy.bat" -Force
 
-      - name: Crear ZIP portable
+      - name: Crear instalador
         shell: pwsh
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
         run: |
-          $tag = "${{ steps.version.outputs.tag }}"
-          $zip = "Charmie_portable_$tag.zip"
-          Compress-Archive -Path "dist/Charmie/*" -DestinationPath $zip -Force
-          Write-Host "Creado $zip"
-          "ASSET=$zip" | Out-File -FilePath $env:GITHUB_ENV -Append
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          & $iscc "/DAppVersion=$env:VERSION" "installer\Charmie.iss"
+          if ($LASTEXITCODE -ne 0) { throw "Inno Setup ha fallado ($LASTEXITCODE)" }
+
+      - name: Probar el instalador
+        shell: pwsh
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          $setup = "dist\Charmie_Setup_$env:VERSION.exe"
+          $app = "$env:LOCALAPPDATA\Programs\Charmie"
+          $datos = "$env:LOCALAPPDATA\Charmie"
+          New-Item -ItemType Directory -Force "$datos\profiles\prueba" | Out-Null
+          Set-Content "$datos\profiles\prueba\marca.txt" "no borrar"
+
+          function Install-Charmie {
+            $p = Start-Process $setup "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART" -Wait -PassThru
+            if ($p.ExitCode -ne 0) { throw "La instalación ha fallado ($($p.ExitCode))" }
+          }
+          Install-Charmie
+          $exe = (Get-Item "$app\Charmie.exe").VersionInfo.ProductVersion.Trim()
+          if ($exe -ne $env:VERSION) { throw "Charmie.exe dice $exe y se esperaba $env:VERSION" }
+          if (-not (Test-Path "$app\_internal\tools\scrcpy\adb.exe")) { throw "Faltan scrcpy y adb" }
+
+          # Arranca y sigue viva a los 10 segundos.
+          $p = Start-Process "$app\Charmie.exe" -PassThru
+          Start-Sleep 10
+          if ($p.HasExited) { throw "Charmie se ha cerrado al arrancar ($($p.ExitCode))" }
+          Stop-Process -Id $p.Id -Force
+          $p.WaitForExit()
+
+          # Reinstalar encima (como al actualizar), con el adb incluido en marcha, quita restos;
+          # desinstalar respeta los datos.
+          $adb = Start-Process "$app\_internal\tools\scrcpy\adb.exe" "start-server" -PassThru -WindowStyle Hidden
+          $adb.WaitForExit(20000) | Out-Null
+          Set-Content "$app\_internal\resto.txt" "de la version anterior"
+          Install-Charmie
+          if (Test-Path "$app\_internal\resto.txt") { throw "La actualización deja restos" }
+          Start-Process "$app\unins000.exe" "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART" -Wait
+          for ($i = 0; $i -lt 20 -and (Test-Path "$app\Charmie.exe"); $i++) { Start-Sleep 1 }
+          if (Test-Path "$app\Charmie.exe") { throw "La desinstalación no quita la app" }
+          if (-not (Test-Path "$datos\profiles\prueba\marca.txt")) { throw "Se han borrado los datos" }
+
+      - name: Reunir ficheros
+        shell: pwsh
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          Move-Item "dist/Charmie_Setup_$env:VERSION.exe" salida
+          Compress-Archive -Path "dist/Charmie/*" -DestinationPath "salida/Charmie_Portable_$env:VERSION.zip"
+          Get-ChildItem salida -Exclude NOTAS.md | Get-FileHash -Algorithm SHA256 |
+            ForEach-Object { "$($_.Hash.ToLower())  $(Split-Path $_.Path -Leaf)" } |
+            Set-Content salida/SHA256SUMS.txt
+
+      - name: Guardar artefacto
+        uses: actions/upload-artifact@v4
+        with:
+          name: Charmie
+          path: salida
+          if-no-files-found: error
+
+  publish:
+    name: Publicar release
+    needs: build
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Descargar artefacto
+        uses: actions/download-artifact@v4
+        with:
+          name: Charmie
+          path: salida
 
       - name: Publicar GitHub Release
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: ${{ steps.version.outputs.tag }}
-          name: Charmie ${{ steps.version.outputs.tag }}
-          generate_release_notes: true
-          files: ${{ env.ASSET }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "Charmie $VERSION" \
+            --notes-file salida/NOTAS.md salida/*.exe salida/*.zip salida/SHA256SUMS.txt
