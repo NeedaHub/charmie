@@ -36,6 +36,10 @@ y el proyecto usa [versionado semántico](https://semver.org/lang/es/).
 - `trace_docs.json` se mueve a `profiles/core/traces.json`.
 
 ### Corregido
+- El log en directo ya no se va frenando según se acumulan líneas: solo se miden las filas nuevas.
+- Volver a conectar o cerrar ya no falla cuando la captura terminó sola (móvil desconectado).
+- «Abrir pantalla» ya no falla si scrcpy se cierra mientras se está abriendo.
+- Cerrar Charmie espera a las consultas a adb en curso.
 - Charmie usa el adb que viene con scrcpy cuando el equipo no tiene otro.
 - La CI ya no sale en verde si falla un test.
 

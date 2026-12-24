@@ -47,5 +47,6 @@ jobs:
           python tests/test_barcode_reads.py
           python tests/test_version.py
           python tests/test_docs_profile.py
+          python tests/test_log_list.py
           python tests/check_encoding.py
           python tests/smoke_app.py

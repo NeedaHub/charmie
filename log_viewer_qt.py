@@ -16,6 +16,7 @@ import threading
 import time
 import urllib.parse
 
+from shiboken6 import isValid
 from PySide6.QtCore import (
     QAbstractAnimation, QModelIndex, QObject, QPoint, QRect,
     QEvent, QEasingCurve, QPropertyAnimation, QSettings, QSize, QStandardPaths, Qt, QThread, QTime, QTimer, QUrl,
@@ -68,6 +69,7 @@ from charmie.ui.codesnap_dialog import CodeSnapDialog
 from charmie.ui.delegates import ApiDelegate, LogItemDelegate, reset_color_cache
 from charmie.ui.annotate_dialog import AnnotateDialog
 from charmie.ui.explain_dialog import ExplainDialog
+from charmie.ui.log_list import LogListView
 from charmie.engine.builtin_profiles import logcat_profile, logcat_profile_data
 from charmie.ui.profile_editor import open_profile_editor
 from charmie.workers import LogcatWorker
@@ -1449,7 +1451,7 @@ class MainWindow(QMainWindow):
         splitter.addWidget(self.calls_panel)
 
         # Panel de log
-        self.log_view = QListView()
+        self.log_view = LogListView()
         self.log_view.setObjectName("LogConsole")
         self.log_view.setModel(self.log_model)
         self.log_delegate = LogItemDelegate(self.log_view)
@@ -1457,10 +1459,6 @@ class MainWindow(QMainWindow):
         self.log_delegate.show_meta = bool(self.meta_visible)
         self.log_delegate.raw_json_view = bool(self.raw_json_enabled)
         self.log_view.setItemDelegate(self.log_delegate)
-        self.log_view.setUniformItemSizes(False)
-        self.log_view.setResizeMode(QListView.Adjust)
-        self.log_view.setLayoutMode(QListView.Batched)
-        self.log_view.setBatchSize(512)
         self.log_view.setVerticalScrollMode(QListView.ScrollPerPixel)
         self.log_view.setHorizontalScrollMode(QListView.ScrollPerPixel)
         self.log_view.setHorizontalScrollBarPolicy(
@@ -3988,7 +3986,6 @@ class MainWindow(QMainWindow):
     # ── Live ADB ──────────────────────────────────────────────────────────────
     def start_live(self):
         self.clear()
-        self._set_live_log_layout(True)
         adb = getattr(self, "_cached_adb_path", "") or find_adb()
         if adb:
             self._cached_adb_path = adb
@@ -4058,7 +4055,8 @@ class MainWindow(QMainWindow):
 
     def stop_live(self):
         self.live_stop.set()
-        if self.live_thread and self.live_thread.isRunning():
+        # Si la captura acabó sola (móvil desconectado), Qt ya ha borrado el hilo.
+        if self.live_thread and isValid(self.live_thread) and self.live_thread.isRunning():
             self.live_thread.quit()
             self.live_thread.wait(1000)
         self.live_thread = None
@@ -4130,6 +4128,10 @@ class MainWindow(QMainWindow):
                 self._show_screen_panel()
                 self._fit_screen_panel_width(force=True)
                 QApplication.processEvents()
+                if self.scrcpy_process is None:
+                    # scrcpy se cerró mientras se atendían esos eventos.
+                    self.footer_label.setText("La pantalla se ha cerrado. Vuelve a abrirla.")
+                    return
                 hwnd = self.scrcpy_hwnd or find_window_by_pid(self.scrcpy_process.pid, self.scrcpy_title)
                 if hwnd:
                     self.scrcpy_hwnd = hwnd
@@ -5467,7 +5469,6 @@ class MainWindow(QMainWindow):
         self._load_file_path(path, close_start=True)
 
     def _load_file_path(self, path, close_start=True):
-        self._set_live_log_layout(False)
         self._set_header_mode("LOG ANALYSIS", show_clear=False)
         if close_start:
             self.close_start_screen()
@@ -5772,7 +5773,6 @@ class MainWindow(QMainWindow):
         self.log_delegate.clear_size_cache()
         self.settings.setValue("word_wrap", enabled)
         self.log_view.setUpdatesEnabled(False)
-        self.log_view.setUniformItemSizes(False)
         self._update_log_scroll_mode()
         self.layout_timer.start()
         self.log_view.setUpdatesEnabled(True)
@@ -5924,15 +5924,6 @@ class MainWindow(QMainWindow):
 
     def _smooth_scroll_to_bottom(self, view, duration=180):
         self._smooth_scroll_to(view, "bottom", duration=duration)
-
-    def _set_live_log_layout(self, enabled):
-        if not hasattr(self, "log_view"):
-            return
-        # En vivo queremos layout inmediato para evitar el hueco negro breve
-        # que puede aparecer mientras QListView procesa batches de filas nuevas.
-        mode = QListView.SinglePass if enabled else QListView.Batched
-        if self.log_view.layoutMode() != mode:
-            self.log_view.setLayoutMode(mode)
 
     def _stop_scroll_animation_for(self, view):
         if not view:
@@ -6772,9 +6763,19 @@ class MainWindow(QMainWindow):
         summary, details = self.facade.explain(self.records, rec)
         ExplainDialog(self, rec, summary, details).exec()
 
+    def _wait_device_checks(self):
+        """Espera a las consultas a adb en curso: destruir su hilo en marcha tumba el cierre."""
+        self.adb_status_timer.stop()
+        self.start_device_timer.stop()
+        for thread in (getattr(self, "_adb_status_thread", None), self.start_device_thread):
+            if thread is not None and isValid(thread) and thread.isRunning():
+                thread.quit()
+                thread.wait(3000)
+
     def closeEvent(self, event):
         self.screen_recorder.shutdown()
         self.stop_live()
+        self._wait_device_checks()
         if hasattr(self, "macros_tab"):
             self.macros_tab.shutdown()
         self._save_persistent_ui()
