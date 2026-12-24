@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Charmie - Inspector Android">
+  <defs>
+    <linearGradient id="accent" x1="34" y1="30" x2="222" y2="226" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7FE7FF"/>
+      <stop offset="1" stop-color="#55F5C1"/>
+    </linearGradient>
+    <linearGradient id="warm" x1="64" y1="56" x2="205" y2="204" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFB84D"/>
+      <stop offset="1" stop-color="#FF5B73"/>
+    </linearGradient>
+  </defs>
+  <circle cx="128" cy="128" r="104" fill="#16213E" opacity="0.10"/>
+  <g fill="none" stroke="url(#accent)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="67" y="78" width="108" height="82" rx="24"/>
+    <path d="M91 78 74 52M145 78l17-26"/>
+    <circle cx="101" cy="116" r="5" fill="#F8FBFF" stroke="none"/>
+    <circle cx="139" cy="116" r="5" fill="#F8FBFF" stroke="none"/>
+    <path d="M87 160v34M154 160v34M67 115H43M175 115h23"/>
+    <circle cx="178" cy="178" r="35" stroke="url(#warm)"/>
+    <path d="M203 203l30 30" stroke="url(#warm)"/>
+  </g>
+</svg>

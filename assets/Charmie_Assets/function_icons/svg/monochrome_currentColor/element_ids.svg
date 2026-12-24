@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Charmie - IDs de elementos Android monochrome">
+  <circle cx="128" cy="128" r="104" fill="currentColor" opacity="0.08"/>
+  <g fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M84 74 42 128l42 54"/>
+    <path d="M172 74 214 128l-42 54"/>
+    <path d="M143 62 107 194" opacity="0.65"/>
+    <rect x="92" y="101" width="74" height="56" rx="14" stroke="currentColor"/>
+    <path d="M111 128h35" stroke="currentColor" opacity="0.78"/>
+    <circle cx="162" cy="98" r="8" fill="currentColor" stroke="none"/>
+  </g>
+</svg>

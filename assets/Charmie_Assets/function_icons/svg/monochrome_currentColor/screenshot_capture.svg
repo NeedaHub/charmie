@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Charmie - Captura de pantalla de elementos monochrome">
+  <circle cx="128" cy="128" r="104" fill="currentColor" opacity="0.08"/>
+  <g fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M55 93V62h31M170 62h31v31M201 169v31h-31M86 200H55v-31"/>
+    <rect x="82" y="85" width="92" height="84" rx="16"/>
+    <circle cx="128" cy="127" r="25" stroke="currentColor"/>
+    <circle cx="128" cy="127" r="7" fill="currentColor" stroke="none"/>
+    <path d="M91 89l13-21h56l13 21" opacity="0.72"/>
+  </g>
+</svg>

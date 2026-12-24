@@ -1,0 +1,41 @@
+# ── Byte-compiled / cache ─────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ── PyInstaller build output ──────────────────────────────────────────
+build/
+dist/
+*.manifest
+
+# ── Distribución portable (la genera el workflow de release) ──────────
+Charmie_portable/
+*.zip
+
+# ── Logs y datos locales ──────────────────────────────────────────────
+*.log
+!docs/ejemplo/*.log
+
+# ── Entornos virtuales ────────────────────────────────────────────────
+.venv/
+venv/
+env/
+runtime/
+
+# ── Sistema operativo / editores ──────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+*~
+
+# Perfiles de app y documentación interna: se guardan fuera del repositorio
+profiles/*
+!profiles/.gitkeep
+*.skill

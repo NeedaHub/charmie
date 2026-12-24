@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 260" role="img" aria-label="Charmie wordmark light">
+  <rect width="920" height="260" fill="none"/>
+  <g transform="translate(20 24) scale(0.82)">
+
+  <defs>
+    <linearGradient id="ribbon" x1="40" y1="28" x2="226" y2="224" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2563EB"/>
+      <stop offset="0.47" stop-color="#0EA5E9"/>
+      <stop offset="1" stop-color="#00C2A8"/>
+    </linearGradient>
+    <linearGradient id="fold" x1="42" y1="55" x2="173" y2="202" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#60A5FA"/>
+      <stop offset="0.55" stop-color="#0EA5E9"/>
+      <stop offset="1" stop-color="#10B981"/>
+    </linearGradient>
+    <linearGradient id="foldDark" x1="88" y1="58" x2="178" y2="198" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1D4ED8"/>
+      <stop offset="1" stop-color="#047857"/>
+    </linearGradient>
+    <linearGradient id="eyeGrad" x1="72" y1="95" x2="184" y2="160" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0EA5E9"/>
+      <stop offset="1" stop-color="#00C2A8"/>
+    </linearGradient>
+    <radialGradient id="coreGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(128 128) rotate(90) scale(42)">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.45" stop-color="#BFF7EA"/>
+      <stop offset="1" stop-color="#00C2A8"/>
+    </radialGradient>
+    <filter id="iconShadow" x="-28%" y="-28%" width="156%" height="156%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#0F172A" flood-opacity="0.22"/>
+    </filter>
+    <filter id="innerShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#0F172A" flood-opacity="0.23"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#iconShadow)">
+    <path d="M90 46 196 24c17-4 32 9 32 27v154c0 18-15 31-32 27L90 210c-10-2-14-15-6-22l76-60-76-60c-8-7-4-20 6-22Z" fill="url(#ribbon)"/>
+    <path d="M48 82 91 54l83 74-83 74-43-28 66-46Z" fill="url(#fold)"/>
+    <path d="M91 54v148l83-74Z" fill="url(#foldDark)" opacity="0.58"/>
+    <path d="M90 46 196 24c17-4 32 9 32 27v154c0 18-15 31-32 27L90 210" fill="none" stroke="#FFFFFF" stroke-opacity="0.38" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M48 82 91 54l83 74-83 74-43-28 66-46Z" fill="none" stroke="#0F172A" stroke-opacity="0.16" stroke-width="6" stroke-linejoin="round"/>
+  </g>
+  <g filter="url(#innerShadow)">
+    <path d="M73 128c14-28 31-41 55-41s41 13 55 41c-14 28-31 41-55 41s-41-13-55-41Z" fill="#FFFFFF" fill-opacity="0.94" stroke="#0F172A" stroke-opacity="0.72" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M80 128c13-23 28-34 48-34s35 11 48 34c-13 23-28 34-48 34s-35-11-48-34Z" fill="none" stroke="url(#eyeGrad)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="128" cy="128" r="31" fill="#0F172A"/>
+    <path d="M109 118 128 107l19 11v22l-19 11-19-11Z" fill="url(#coreGlow)" stroke="#FFFFFF" stroke-opacity="0.78" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="128" cy="128" r="8.5" fill="#0F172A"/>
+    <circle cx="128" cy="128" r="4" fill="#FFFFFF"/>
+  </g>
+  <g fill="none" stroke="#FFFFFF" stroke-opacity="0.72" stroke-width="5" stroke-linecap="round">
+    <path d="M57 91h20M57 106h13"/>
+    <path d="M202 72h-14c-7 0-12 5-12 12v12" stroke="#E8F7FF"/>
+    <path d="M199 184h-14c-7 0-12-5-12-12v-12" opacity="0.65"/>
+  </g>
+  <circle cx="205" cy="98" r="5.5" fill="#ECFDF5" opacity="0.94"/>
+  <circle cx="174" cy="160" r="4.5" fill="#F8FBFF" opacity="0.90"/>
+  </g>
+  <text x="254" y="115" font-family="Inter, Segoe UI, Roboto, Arial, sans-serif" font-size="72" font-weight="780" letter-spacing="-1.8" fill="#0F172A">Core<tspan fill="#0369A1">Watch</tspan></text>
+  <text x="259" y="160" font-family="Inter, Segoe UI, Roboto, Arial, sans-serif" font-size="21" font-weight="560" letter-spacing="1.0" fill="#607083">REAL-TIME PDA OBSERVABILITY · INCIDENT CENTER</text>
+  <path d="M259 188h398" stroke="#00C2A8" stroke-width="5" stroke-linecap="round" opacity="0.82"/>
+  <path d="M675 188h22l17-25 18 54 18-29h72" stroke="#F59E0B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.92"/>
+</svg>

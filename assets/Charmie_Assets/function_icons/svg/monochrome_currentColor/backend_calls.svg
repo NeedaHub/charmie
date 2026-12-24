@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Charmie - Llamadas a backend monochrome">
+  <circle cx="128" cy="128" r="104" fill="currentColor" opacity="0.08"/>
+  <g fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="42" y="62" width="70" height="56" rx="14"/>
+    <rect x="42" y="138" width="70" height="56" rx="14"/>
+    <path d="M76 118v20"/>
+    <path d="M112 90h45c20 0 36 16 36 36v2"/>
+    <path d="M112 166h45c20 0 36-16 36-36v-2"/>
+    <path d="M177 110l16 18-16 18"/>
+    <path d="M177 146l16-18-16-18" opacity="0.55"/>
+    <path d="M57 88h24M57 164h24" stroke="currentColor" opacity="0.72"/>
+  </g>
+</svg>

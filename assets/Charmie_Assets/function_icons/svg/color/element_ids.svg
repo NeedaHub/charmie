@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Charmie - IDs de elementos Android">
+  <defs>
+    <linearGradient id="accent" x1="34" y1="30" x2="222" y2="226" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7FE7FF"/>
+      <stop offset="1" stop-color="#55F5C1"/>
+    </linearGradient>
+    <linearGradient id="warm" x1="64" y1="56" x2="205" y2="204" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFB84D"/>
+      <stop offset="1" stop-color="#FF5B73"/>
+    </linearGradient>
+  </defs>
+  <circle cx="128" cy="128" r="104" fill="#16213E" opacity="0.10"/>
+  <g fill="none" stroke="url(#accent)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M84 74 42 128l42 54"/>
+    <path d="M172 74 214 128l-42 54"/>
+    <path d="M143 62 107 194" opacity="0.65"/>
+    <rect x="92" y="101" width="74" height="56" rx="14" stroke="url(#warm)"/>
+    <path d="M111 128h35" stroke="#F8FBFF" opacity="0.78"/>
+    <circle cx="162" cy="98" r="8" fill="#55F5C1" stroke="none"/>
+  </g>
+</svg>

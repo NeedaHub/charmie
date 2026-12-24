@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Charmie - Panel de control monochrome">
+  <circle cx="128" cy="128" r="104" fill="currentColor" opacity="0.08"/>
+  <g fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="42" y="50" width="74" height="64" rx="16"/>
+    <rect x="140" y="50" width="74" height="64" rx="16"/>
+    <rect x="42" y="140" width="74" height="64" rx="16"/>
+    <rect x="140" y="140" width="74" height="64" rx="16"/>
+    <path d="M62 88h35M158 84h32M158 98h18M62 171h24M62 185h38" opacity="0.72"/>
+    <path d="M153 176h18l10-20 12 32 10-16h11" stroke="currentColor"/>
+  </g>
+</svg>

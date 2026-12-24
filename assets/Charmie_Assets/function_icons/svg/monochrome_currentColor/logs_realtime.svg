@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Charmie - Logs en tiempo real monochrome">
+  <circle cx="128" cy="128" r="104" fill="currentColor" opacity="0.08"/>
+  <g fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="55" y="48" width="154" height="160" rx="22"/>
+    <path d="M83 85h50M83 113h72M83 141h44"/>
+    <path d="M80 174h32l16-25 20 48 16-23h29" stroke="currentColor"/>
+    <circle cx="185" cy="84" r="8" fill="currentColor" stroke="none"/>
+  </g>
+</svg>

@@ -1,0 +1,18 @@
+{
+  "ink_navy": "#0F172A",
+  "ink_blue": "#0B2A3C",
+  "text": "#172033",
+  "muted": "#607083",
+  "panel_light": "#F8FAFC",
+  "panel_tint": "#E8F7FF",
+  "panel_tint_2": "#ECFDF5",
+  "signal_blue": "#0EA5E9",
+  "signal_blue_dark": "#0369A1",
+  "vscode_blue": "#2563EB",
+  "signal_teal": "#00C2A8",
+  "resolve_green": "#10B981",
+  "alert_amber": "#F59E0B",
+  "danger": "#E11D48",
+  "white": "#FFFFFF",
+  "off_white": "#F8FBFF"
+}

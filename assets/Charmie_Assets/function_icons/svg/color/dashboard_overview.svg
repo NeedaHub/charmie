@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Charmie - Panel de control">
+  <defs>
+    <linearGradient id="accent" x1="34" y1="30" x2="222" y2="226" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7FE7FF"/>
+      <stop offset="1" stop-color="#55F5C1"/>
+    </linearGradient>
+    <linearGradient id="warm" x1="64" y1="56" x2="205" y2="204" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFB84D"/>
+      <stop offset="1" stop-color="#FF5B73"/>
+    </linearGradient>
+  </defs>
+  <circle cx="128" cy="128" r="104" fill="#16213E" opacity="0.10"/>
+  <g fill="none" stroke="url(#accent)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="42" y="50" width="74" height="64" rx="16"/>
+    <rect x="140" y="50" width="74" height="64" rx="16"/>
+    <rect x="42" y="140" width="74" height="64" rx="16"/>
+    <rect x="140" y="140" width="74" height="64" rx="16"/>
+    <path d="M62 88h35M158 84h32M158 98h18M62 171h24M62 185h38" opacity="0.72"/>
+    <path d="M153 176h18l10-20 12 32 10-16h11" stroke="url(#warm)"/>
+  </g>
+</svg>

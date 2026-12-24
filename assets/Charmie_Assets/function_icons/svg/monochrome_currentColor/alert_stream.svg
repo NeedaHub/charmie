@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Charmie - Alertas y eventos críticos monochrome">
+  <circle cx="128" cy="128" r="104" fill="currentColor" opacity="0.08"/>
+  <g fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M83 159V110c0-32 19-55 45-55s45 23 45 55v49l21 29H62Z"/>
+    <path d="M111 198c6 12 15 18 27 18s21-6 27-18"/>
+    <path d="M49 104h21M185 104h22" opacity="0.65"/>
+    <path d="M64 55l18 18M191 55l-18 18" opacity="0.65"/>
+    <path d="M93 142h33l14-26 18 52 15-28h25" stroke="currentColor"/>
+  </g>
+</svg>

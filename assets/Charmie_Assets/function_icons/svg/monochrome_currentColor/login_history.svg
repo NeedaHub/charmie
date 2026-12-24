@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Charmie - Histórico de login monochrome">
+  <circle cx="128" cy="128" r="104" fill="currentColor" opacity="0.08"/>
+  <g fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="96" cy="92" r="30"/>
+    <path d="M48 188c11-38 41-57 73-57 19 0 37 7 51 21"/>
+    <circle cx="174" cy="154" r="48"/>
+    <path d="M174 125v32l24 14"/>
+    <path d="M150 206h48" stroke="currentColor"/>
+  </g>
+</svg>

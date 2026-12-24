@@ -1,0 +1,80 @@
+{
+  "generated_for_screenshots": true,
+  "usage_note": "Use mobile_spec_icons/section_specific/svg/color for light-friendly color icons, or monochrome_currentColor for CSS/theme-controlled icons.",
+  "sections": {
+    "General": {
+      "GROSOR": "general_thickness",
+      "CÓDIGO PRODUCTO": "general_product_code",
+      "MODELOS": "general_models",
+      "PRECIO": "general_price",
+      "SAR EU": "general_sar_eu"
+    },
+    "Pantalla": {
+      "RESUMEN": "display_summary",
+      "TYPE": "display_type",
+      "SIZE": "display_size",
+      "RESOLUTION": "display_resolution",
+      "OTHER": "display_other"
+    },
+    "Cámaras": {
+      "RESUMEN": "camera_summary",
+      "PRINCIPAL - MODULES": "camera_main_modules",
+      "PRINCIPAL - FEATURES": "camera_main_features",
+      "PRINCIPAL - VIDEO": "camera_main_video",
+      "SELFIE - MODULES": "camera_selfie_modules",
+      "SELFIE - FEATURES": "camera_selfie_features",
+      "SELFIE - VIDEO": "camera_selfie_video"
+    },
+    "Rendimiento": {
+      "HARDWARE": "performance_hardware",
+      "ALMACENAMIENTO": "performance_storage",
+      "OS": "performance_os",
+      "CHIPSET": "performance_chipset",
+      "CPU": "performance_cpu",
+      "GPU": "performance_gpu",
+      "CARD SLOT": "performance_card_slot",
+      "INTERNAL": "performance_internal"
+    },
+    "Conectividad": {
+      "TECHNOLOGY": "connectivity_technology",
+      "BANDS 2G": "connectivity_bands_2g",
+      "BANDS 3G": "connectivity_bands_3g",
+      "BANDS 4G": "connectivity_bands_4g",
+      "BANDS 5G": "connectivity_bands_5g",
+      "SPEED": "connectivity_speed",
+      "WLAN": "connectivity_wlan",
+      "BLUETOOTH": "connectivity_bluetooth",
+      "POSITIONING": "connectivity_positioning",
+      "NFC": "connectivity_nfc",
+      "RADIO": "connectivity_radio",
+      "USB": "connectivity_usb",
+      "LOUDSPEAKER": "connectivity_loudspeaker",
+      "AUDIO JACK": "connectivity_audio_jack",
+      "SENSORS": "connectivity_sensors"
+    },
+    "Batería": {
+      "RESUMEN": "battery_summary",
+      "TYPE": "battery_type",
+      "CHARGING": "battery_charging"
+    },
+    "ADB": {
+      "FABRICANTE": "adb_manufacturer",
+      "MODELO ADB": "adb_model",
+      "SERIAL ADB": "adb_serial",
+      "ANDROID ACTUAL": "adb_android_current",
+      "CÓDIGO PRODUCTO": "adb_product_code",
+      "DISPOSITIVO": "adb_device",
+      "PRODUCTO": "adb_product",
+      "SOC DETECTADO": "adb_detected_soc",
+      "PANTALLA DETECTADA": "adb_detected_display",
+      "DENSIDAD": "adb_density",
+      "BATERÍA ACTUAL": "adb_current_battery",
+      "LOGS DISPONIBLES": "adb_logs_available",
+      "DIMENSIONS": "adb_dimensions",
+      "WEIGHT": "adb_weight",
+      "BUILD": "adb_build",
+      "SIM": "adb_sim",
+      "OTHER": "adb_other"
+    }
+  }
+}

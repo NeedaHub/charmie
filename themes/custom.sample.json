@@ -1,0 +1,23 @@
+{
+  "key": "mi-tema",
+  "name": "Mi tema",
+  "colors": {
+    "window": "#1E1E1E",
+    "panel": "#252526",
+    "card": "#202124",
+    "input": "#3C3C3C",
+    "text": "#D4D4D4",
+    "muted": "#808080",
+    "meta": "#9CDCFE",
+    "accent": "#4EC9B0",
+    "blue": "#61AFFE",
+    "red": "#F44747",
+    "orange": "#CE9178",
+    "purple": "#C586C0",
+    "yellow": "#DCDCAA",
+    "border": "#34343A",
+    "selection": "#264F78",
+    "console": "#101214",
+    "screen": "#050607"
+  }
+}
